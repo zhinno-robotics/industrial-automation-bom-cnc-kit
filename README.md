@@ -6,6 +6,10 @@
 - **GitHub Pages Quick-Reference Micro-Site**: [https://zhinno-robotics.github.io/industrial-automation-bom-cnc-kit/](https://zhinno-robotics.github.io/industrial-automation-bom-cnc-kit/)
 - **Free Engineering CSV Downloads (No Email Gate)**: [https://cnautokit.com/engineering-downloads/](https://cnautokit.com/engineering-downloads/?utm_source=github_repo)
 - **Single-File LLM / Agent Knowledge Corpus**: [https://cnautokit.com/llms-full.txt](https://cnautokit.com/llms-full.txt)
+- **Standalone Engineering Cheat-Sheet Gists**:
+  - [AirTAC vs. SMC & Festo JIS/ISO & NPT/G Checklist](https://gist.github.com/zhinno-robotics/bd3f372afa6fb7b434d0ef90f43e7fb4)
+  - [Hikrobot, Inovance, Leadshine & INVT Western PLC Fieldbus Guide](https://gist.github.com/zhinno-robotics/6d8944d37f19812790356b4038d662e5)
+  - [8-Step China Siemens/AB Anti-Counterfeit & CNC Trial-Fit SOP](https://gist.github.com/zhinno-robotics/dd78ac7988f87601fcb8a5ddd51dcb58)
 
 ---
 
