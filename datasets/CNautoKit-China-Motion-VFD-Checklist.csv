@@ -1,0 +1,7 @@
+Product Line,Target China Tier-1 Class,Western Benchmark,Key Engineering & Compliance Checks,Western Pack & Pre-FAT Deliverable
+AC Servos & Drives,Inovance SV660P/SV670P/IS620,Siemens SINAMICS / Mitsubishi MR-J,Thermal RMS overload headroom; CE/UL export series; flange & shaft match,English GSDML/ESI XML + 3D STEP + optional spare drive
+Closed-Loop Steppers & Servos,Leadshine CL/CS/EM/DM/EL7/EL8,Oriental Motor / Gecko,Anti-counterfeit serial check; EtherCAT CiA402 ESI; matched encoder cable,Genuine serial macro + English ESI/EDS + CNC mount trial-fit
+VFD Inverters,INVT Goodrive GD20/GD200A/GD350,ABB / Schneider / Siemens VFD,220V vs 400V vs 480V grid match; G vs P duty; physical CE/UL mark; EMC filter,Export suffix lock + fieldbus card + English manual + nameplate photo
+All-in-One Integrated Motors,NEMA 11-34 Integrated Step/Servo/Torque,JVL / Animatics / Schneider Lexium,24V-48V DC bus; CANopen/RS485; 17-bit multi-turn encoder; IP65 & brake,24V/48V bench bus check + EDS/Modbus map + 3D STEP
+Harsh-Environment Motors,Vacuum (1e-5 Pa) / -196C to +200C / Rad,Phytron / Empire Magnetics,Low outgassing TML/CVCM; resolver feedback; Non-ITAR commercial scope,Material/vacuum class sheet + 3D STEP + stainless CNC adapter
+Precision Positioning Stages,Linear / Rotary / Z-Lift / UVW Stages,THK / Suruga / Newport,Load moment & orthogonality; limit/home wiring; crossed-roller repeatability,Multi-axis stack homing check + matte-black CNC optic mount fit

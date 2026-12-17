@@ -1,0 +1,32 @@
+{
+  "name": "industrial-automation-bom-cnc-kit",
+  "version": "1.0.0",
+  "description": "Open-source industrial automation BOM consolidation templates, CNC H7 anodize & fit-check DFM calculator, anti-counterfeit PLC receiving SOPs, and Tier-1 China cross-reference matrices (AirTAC, Hikrobot, Inovance, Leadshine, INVT).",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://cnautokit.com/?utm_source=github_repo",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhinno-robotics/industrial-automation-bom-cnc-kit.git"
+  },
+  "bin": {
+    "h7-anodize-calc": "./tools/h7-anodize-calc.mjs"
+  },
+  "scripts": {
+    "test": "node tools/h7-anodize-calc.mjs --bore 8 --coating type2-matte-black --thread M6"
+  },
+  "keywords": [
+    "industrial-automation",
+    "plc",
+    "siemens",
+    "allen-bradley",
+    "cnc-machining",
+    "dfm",
+    "machine-vision",
+    "ethercat",
+    "profinet",
+    "pneumatics",
+    "bom-consolidation",
+    "pre-fat"
+  ]
+}

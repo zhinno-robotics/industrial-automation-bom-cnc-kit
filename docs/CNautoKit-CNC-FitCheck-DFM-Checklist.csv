@@ -1,0 +1,7 @@
+DFM Category,Common Automation Feature,Risk If Unchecked by Generic Job Shop,Required Engineering Rule,Bench Inspection Method
+Anodize Allowance,H7 dowel & bearing bores (6061/7075),Type II adds 10-15 um/side; Type III adds 25-40 um/side and seizes pins,Mask H7 bores or pre-compensate before anodize and post-ream/hone,Calibrated Go/No-Go H7 pin gauges + CMM FAI
+Thread Durability,M4-M8 adjustment threads in 6061 aluminum,Repeated sensor/camera tensioning strips soft aluminum threads,Specify 304 stainless Helicoil wire inserts on service fasteners,Calibrated metric thread plug gauge
+Optical Anti-Glare,Vision camera & LED lighting brackets,Glossy clear anodize reflects strobe light into C-mount lens,Enforce glass-bead blasted matte-black Type II anodizing,Visual diffuse check + camera/light bench trial-fit
+Cabinet Grounding,Anodized or powder-coated mounting plates,Insulating finish breaks protective-earth (PE) continuity,Mask M5/M6 PE ground stud pads bare metal before coating,Multimeter continuity test (<0.1 ohm)
+Cross-Vendor Fit,Servo motor pilot boss & gearbox flange,CNC shop and motor vendor tolerance stack-up causes assembly clash,Bolt sourced motor/gearbox/cylinder/rail onto CNC part in China,Physical trial-fit video + matched 12.9/304 screw kit
+Over-Tolerancing,Non-mating exterior faces & clearances,Blanket +/-0.01 mm callouts double CNC cost and scrap rate,Relax non-critical faces to ISO 2768-m; lock only datum/H7 fits,1-day free automation DFM mark-up before machining

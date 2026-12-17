@@ -1,0 +1,5 @@
+Check Gate,OEM Reference (SMC / Festo),AirTAC Candidate Class,Pass / Hold Engineering Boundary,Required Bench Verification,CNautoKit Action
+Mounting Footprint,SMC CQ2/CDQ2 (JIS) vs Festo ADN (ISO 21287),AirTAC SDA (JIS) / ACE (ISO 21287),Never mix JIS and ISO hole centers without 3D STEP overlay,Overlay 3D STEP + bolt-up on CNC plate,Verify exact bore & stroke retracted length
+Port Thread Standard,NPT (North America) vs G/BSPP (EU) vs Rc/PT (Asia),Specify -NPT or -G suffix explicitly,PT tapered threads leak or gall in NPT/G fittings,Gauge every port with calibrated NPT/G plug gauges,Lock thread suffix in writing before ordering
+Magnetic Auto-Switch,SMC D-M9B / Festo SMT-8M (T-slot vs C-slot),AirTAC CS1-F / DMSH (24V PNP/NPN),Match slot groove width + PNP/NPN logic + 2/3-wire load,24V bench trigger check with LED indicator,Supply matching bracket or keep OEM sensor
+Duty Cycle & Seals,High-speed 24/7 packaging or cleanroom/food-grade,Standard NBR utility clamping (<60 cpm),Exclude ultra-high-speed or safety-critical holding axes,Review cycle rate & ambient temperature upfront,Hybrid BOM: keep OEM on critical axes + AirTAC on utility

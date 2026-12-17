@@ -1,0 +1,9 @@
+Step,Verification Gate,Target Brands,Failure Mode Caught,Instrument / Method,Evidence Delivered to Buyer
+1,Complete Catalog Suffix & MLFB Lock,Siemens / AB / Omron / SMC,Wrong voltage/output/thread suffix ordered silently,Cross-check BOM against OEM catalog sheet,Line-by-line suffix confirmation table
+2,Regional Variant & Firmware Lock Check,Siemens S7 / Rockwell / Mitsubishi,China-only models (e.g. S7-200 CN) blocked in Western IDE,Audit MLFB region code & software compatibility,Written regional compatibility sign-off
+3,Factory Seal & Box Typography Audit,All OEM Controls & Sensors,Resealed surplus sold as factory-sealed new,Unedited macro photography of seal & kerning,High-res macro seal & label photo set
+4,Rating Plate DataMatrix & Serial Check,Siemens / Keyence / Cognex / Festo,Remarked counterfeit housing or clone PCB,Scan DataMatrix via SIOS / vendor serial format check,Macro rating-plate photo tied to BOM row
+5,Physical UL / CSA / CE Mark Verification,24V PSU / Relays / Drives / Panels,Unmarked China-domestic SKU fails North America NRTL inspection,Physical nameplate photo + certificate cross-check,Photo of physical UL/CE mark on hardware
+6,Backplane Pin & Connector Wear Check,Discontinued S7-300 / ET200S / 1756,Used/pulled unit disguised as open-box unused,Macro inspection of gold fingers & terminal screws,Condition tier disclosed honestly in writing
+7,24V DC Bench Power-Up & Firmware Read,PLCs / HMIs / Fieldbus Couplers,Dead DC-DC converter or flashed hardware bricking,24V DIN-rail bench PSU + RUN LED / firmware capture,Continuous video showing serial tag + RUN state
+8,ESD Shielding & 24h Video RMA Lock,All Sensitive Electronics,Transit static damage or slow cross-border RMA dispute,Metallic grid ESD bag + buyer-SKU Station-ID label,Packing photo log + written 24h video RMA terms

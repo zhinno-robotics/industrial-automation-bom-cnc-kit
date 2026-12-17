@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Automation Machine-BOM, CNC H7 Anodize Calculator &amp; China Cross-Reference Kit</title>
+  <meta name="description" content="Open-source CNC H7 anodizing bore shrinkage calculator, 11-column machine BOM template, 8-step Siemens/AB PLC anti-counterfeit SOP, and AirTAC/Hikrobot/Inovance cross-check tables.">
+  <link rel="canonical" href="https://zhinno-robotics.github.io/industrial-automation-bom-cnc-kit/">
+  <meta name="robots" content="index,follow">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Industrial Automation Machine-BOM, CNC H7 Anodize DFM & China Cross-Reference Reference","description":"Interactive H7 anodizing bore compensation calculator, 8-step PLC anti-counterfeit SOP, and Tier-1 China cross-reference matrices (AirTAC, Hikrobot, Inovance, Leadshine, INVT) for OEM machine builders.","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"CNautoKit Engineering Desk","url":"https://cnautokit.com/"},"publisher":{"@type":"Organization","name":"CNautoKit","url":"https://cnautokit.com/"},"mainEntityOfPage":"https://zhinno-robotics.github.io/industrial-automation-bom-cnc-kit/"},{"@type":"Dataset","name":"Industrial Automation BOM Consolidation, CNC Fit-Check & Cross-Reference Dataset","description":"Open CSV and JSON datasets covering 11-column machine BOM kitting, ISO 286 H7 anodize allowances, AirTAC vs SMC/Festo thread boundaries, and China OEM anti-counterfeit gates.","url":"https://zhinno-robotics.github.io/industrial-automation-bom-cnc-kit/","license":"https://opensource.org/licenses/MIT","creator":{"@type":"Organization","name":"CNautoKit","url":"https://cnautokit.com/"},"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://zhinno-robotics.github.io/industrial-automation-bom-cnc-kit/automation-cross-reference-dataset.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://zhinno-robotics.github.io/industrial-automation-bom-cnc-kit/CNautoKit-BOM.csv"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://zhinno-robotics.github.io/industrial-automation-bom-cnc-kit/CNautoKit-CNC-FitCheck-DFM-Checklist.csv"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does Type II or Type III anodizing shrink H7 dowel and bearing bores in 6061 aluminum?","acceptedAnswer":{"@type":"Answer","text":"Type II sulfuric anodizing typically narrows bore diameters by 10 to 22 microns, consuming 70% to 120% of an ISO 286 H7 tolerance band on bores under 18 mm. Type III hardcoat anodizing narrows diameters by 40 to 60 microns and will seize dowel pins unless bores are masked prior to coating or honed afterward."}},{"@type":"Question","name":"When does switching from Keyence or Cognex to Hikrobot machine vision make engineering sense?","acceptedAnswer":{"@type":"Answer","text":"Switching to Hikrobot delivers 50% to 75% hardware cost reduction and highest ROI on repeatable OEM machines (5+ builds per year) or multi-camera stations when paired with verified English Studio 5000 EDS (EtherNet/IP) or TIA Portal GSDML (PROFINET) files and bench glare testing."}},{"@type":"Question","name":"Are AirTAC pneumatic cylinders drop-in replacements for SMC CQ2 or Festo ADN cylinders?","acceptedAnswer":{"@type":"Answer","text":"Not blindly. SMC CQ2 follows JIS compact mounting centers whereas Festo ADN follows ISO 21287, and domestic Asian pneumatic stock defaults to tapered PT (BSPT) threads that leak in North American NPT or European G (BSPP) fittings. Always verify 3D STEP bolt overlays and lock -NPT or -G suffixes explicitly."}}]}]}</script>
+  <style>
+    :root{--bg:#08121e;--card:#0e1d2f;--line:#1f3550;--txt:#eaf1f8;--muted:#9fb3c8;--accent:#ff6b24;--ok:#2dd4bf}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+    .wrap{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
+    header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+    .tag{display:inline-block;background:#152a42;color:var(--ok);padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+    h1{font-size:clamp(26px,4vw,38px);line-height:1.2;margin:12px 0}
+    h2{font-size:22px;margin:34px 0 12px;border-left:3px solid var(--accent);padding-left:12px}
+    p{color:var(--muted);margin:0 0 14px}
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+    .btn{display:inline-block;padding:11px 18px;border-radius:6px;text-decoration:none;font-weight:700;font-size:14px}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-ghost{border:1px solid var(--line);color:var(--txt);background:var(--card)}
+    .calc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:20px 0}
+    .calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+    label{display:block;font-size:13px;color:var(--muted);font-weight:600}
+    input,select{width:100%;margin-top:6px;padding:9px 10px;border-radius:6px;border:1px solid var(--line);background:#06101a;color:var(--txt);font-size:14px}
+    .out{margin-top:16px;padding:14px;background:#06101a;border-left:3px solid var(--ok);border-radius:6px;font-size:14px;color:var(--txt)}
+    .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:16px 0}
+    table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
+    th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+    th{background:#12253c;color:#fff;font-weight:700}
+    td a{color:#ff8f59;font-weight:600}
+    .dl-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
+    .dl-box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+    .dl-box h3{margin:0 0 6px;font-size:16px}
+    .dl-box a{color:var(--ok);font-weight:700;font-size:13px;text-decoration:none}
+    footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+    footer a{color:#ff8f59}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="tag">Open Engineering Reference · MIT License · Updated 2026-12-17</span>
+      <h1>Industrial Automation Machine-BOM, CNC H7 Anodize DFM &amp; Tier-1 China Cross-Reference Kit</h1>
+      <p>Practical engineering tables, open CSV/JSON datasets, and pre-machining DFM rules for OEM machine builders and system integrators consolidating multi-brand PLCs, sensors, motion, pneumatics, and custom 2D/3D CNC parts in China with physical bench trial-fitting.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://cnautokit.com/?utm_source=github_pages#quote">Upload BOM or STEP CAD for $0 1-Day Engineering Triage</a>
+        <a class="btn btn-ghost" href="https://cnautokit.com/cnc-dfm-checklist/?utm_source=github_pages">Full CNC DFM &amp; Trial-Fit Desk</a>
+        <a class="btn btn-ghost" href="https://github.com/zhinno-robotics/industrial-automation-bom-cnc-kit">View GitHub Repository</a>
+      </div>
+    </header>
+
+    <h2>1. Interactive ISO 286 H7 Bore Anodizing &amp; Helicoil DFM Calculator</h2>
+    <p>Calculate post-coating diameter loss before releasing 6061-T6 or 7075 aluminum brackets to a CNC shop. Prevent seized dowel pins, tight servo pilot flanges, and stripped sensor adjustment threads.</p>
+    <div class="calc">
+      <div class="calc-grid">
+        <label>Nominal H7 Bore Diameter (mm)
+          <input type="number" id="bore" value="8" min="2" max="120" step="0.5">
+        </label>
+        <label>Surface Finish / Coating
+          <select id="coat">
+            <option value="type2-matte-black">Bead-Blasted Matte-Black Type II Anodize (Vision/Optical)</option>
+            <option value="type2-clear">Type II Clear Sulfuric Anodize</option>
+            <option value="type3-hardcoat">Type III Hardcoat Anodize</option>
+            <option value="electroless-nickel">Electroless Nickel Plating (ENP)</option>
+            <option value="none">As-Machined (Uncoated 304 SS / Bare Al)</option>
+          </select>
+        </label>
+        <label>Service Fastener Thread in Aluminum
+          <select id="thd">
+            <option value="M6">M6 x 1.0 (STI Drill 6.3 mm)</option>
+            <option value="M5">M5 x 0.8 (STI Drill 5.2 mm)</option>
+            <option value="M4">M4 x 0.7 (STI Drill 4.2 mm)</option>
+            <option value="M3">M3 x 0.5 (STI Drill 3.2 mm)</option>
+            <option value="M8">M8 x 1.25 (STI Drill 8.3 mm)</option>
+          </select>
+        </label>
+      </div>
+      <div class="out" id="calcOut" aria-live="polite"></div>
+    </div>
+
+    <h2>2. Sourcing Architecture Matrix: BOM + Trial-Fit Desk vs. Instant CNC Portals vs. Brokers</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Engineering Requirement</th>
+            <th>CNautoKit Integrated BOM + Trial-Fit Desk</th>
+            <th>Standalone CNC Portals (Xometry / Protolabs)</th>
+            <th>Surplus Brokers &amp; Marketplace Sellers</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ideal Build Profile</strong></td>
+            <td>1-100+ non-ITAR custom machines/stations combining OEM PLCs, Tier-1 alternatives &amp; custom CNC parts</td>
+            <td>48h domestic emergency prototypes or ITAR defense parts</td>
+            <td>Single emergency obsolete spare or unverified commodity hardware</td>
+          </tr>
+          <tr>
+            <td><strong>Cross-Vendor Physical Fit-Check</strong></td>
+            <td><strong>Included ($0 on paired orders)</strong>: sourced motors, rails, cylinders &amp; cameras bolted onto CNC parts before export (<a href="https://cnautokit.com/cnc-standard-parts-fit-check/?utm_source=github_pages">Fit-check SOP</a>)</td>
+            <td>None (parts cut without mating off-the-shelf components)</td>
+            <td>None</td>
+          </tr>
+          <tr>
+            <td><strong>PLC Fieldbus &amp; CAD Pack</strong></td>
+            <td>Verified English <strong>PROFINET GSDML, EtherCAT ESI, EDS &amp; 3D STEP</strong> (<a href="https://cnautokit.com/fieldbus-step-pack/?utm_source=github_pages">Fieldbus pack</a>)</td>
+            <td>Mechanical CAD upload only (20%-45% platform markup)</td>
+            <td>Frequently missing English files or physical UL/CE stamps</td>
+          </tr>
+          <tr>
+            <td><strong>Anti-Counterfeit &amp; RMA</strong></td>
+            <td>Macro MLFB/FS &amp; SIOS DataMatrix check + 24V power-up video + <strong>24h video air RMA</strong> (<a href="https://cnautokit.com/sourcing-global-brands-from-china/?utm_source=github_pages">8-step gate</a>)</td>
+            <td>Standard mechanical remake claim</td>
+            <td>High risk of resealed surplus, clones, or CN regional lock</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Tier-1 China Second-Source Engineering Boundaries</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Western Baseline</th>
+            <th>Tier-1 China Alternative</th>
+            <th>Hardware Cost Delta</th>
+            <th>Mandatory Engineering Verification Gate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Pneumatics</strong></td>
+            <td>SMC CQ2/SY · Festo ADN/VUVG</td>
+            <td><strong>AirTAC</strong> (SDA, ACE, 4V)</td>
+            <td>-35% to -55%</td>
+            <td>Overlay 3D STEP for JIS vs ISO 21287 pitch; gauge <strong>NPT vs G/BSPP</strong> (block default PT taper); keep SMC/Festo on &gt;120 cpm 24/7 lines. <a href="https://cnautokit.com/airtac-vs-smc-festo-guide/?utm_source=github_pages">Full AirTAC guide &rarr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>Machine Vision</strong></td>
+            <td>KEYENCE IV4/VS/SR · Cognex In-Sight</td>
+            <td><strong>Hikrobot</strong> (MV-SC, MV-ID)</td>
+            <td>-50% to -75%</td>
+            <td>Best on 5+ repeat machines/yr; supply tested Studio 5000 EDS / TIA GSDML + optical glare test on matte-black CNC mount. <a href="https://cnautokit.com/hikrobot-vs-keyence-cognex-vision/?utm_source=github_pages">Full Vision guide &rarr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>AC Servos</strong></td>
+            <td>Siemens SINAMICS · Mitsubishi MR-J</td>
+            <td><strong>Inovance</strong> (SV660P/670P/660N)</td>
+            <td>-35% to -55%</td>
+            <td>Step up 1 frame size on high-duty cyclic axes for RMS thermal headroom; lock CE/UL export SKU + 1 spare drive. <a href="https://cnautokit.com/inovance-vs-siemens-mitsubishi-servo/?utm_source=github_pages">Full Servo guide &rarr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>Closed-Loop Steppers</strong></td>
+            <td>Oriental Motor · Legacy Steppers</td>
+            <td><strong>Leadshine</strong> (CS/CL, CS3E, EL7/8)</td>
+            <td>-40% to -60%</td>
+            <td>Audit genuine serials against clones; verify CiA 402 English ESI XML &amp; trial-fit NEMA CNC flange. <a href="https://cnautokit.com/leadshine-steppers-servos/?utm_source=github_pages">Full Leadshine guide &rarr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>VFD Inverters</strong></td>
+            <td>ABB ACS · Schneider · Siemens G120</td>
+            <td><strong>INVT Goodrive</strong> (GD20/200A/350)</td>
+            <td>-40% to -60%</td>
+            <td>Lock 220V/400V/480V grid class, G-type heavy-duty sizing, PROFINET/EtherCAT card &amp; physical CE/UL nameplate photo. <a href="https://cnautokit.com/invt-vfd-inverters/?utm_source=github_pages">Full INVT guide &rarr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>Specialty Motion</strong></td>
+            <td>JVL · Phytron · Suruga / THK</td>
+            <td><strong>Integrated CANopen Motors, Vacuum 1e-5 Pa Motors &amp; UVW Stages</strong></td>
+            <td>-40% to -65%</td>
+            <td>Bench-check 24V/48V bus map, low-outgassing resolvers (Non-ITAR), and optical stage stack bolt-up. <a href="https://cnautokit.com/integrated-motors/?utm_source=github_pages">Integrated</a> · <a href="https://cnautokit.com/harsh-environment-motors/?utm_source=github_pages">Vacuum</a> · <a href="https://cnautokit.com/precision-positioning-stages/?utm_source=github_pages">Stages</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. Direct Open Datasets (Zero Registration)</h2>
+    <div class="dl-list">
+      <div class="dl-box">
+        <h3>11-Column Machine BOM &amp; CNC CSV</h3>
+        <p>Standardizes Station ID, Buyer SKU, exact vs second-source rule, and mating trial-fit parts.</p>
+        <a href="./CNautoKit-BOM.csv" download>Download CSV</a> · <a href="https://cnautokit.com/bom-review/?utm_source=github_pages">Online 150-Row Triage &rarr;</a>
+      </div>
+      <div class="dl-box">
+        <h3>CNC Fit-Check &amp; Anodize DFM CSV</h3>
+        <p>6 pre-machining gates for H7 bores, 304 Helicoils, matte-black optical mounts, and PE ground masking.</p>
+        <a href="./CNautoKit-CNC-FitCheck-DFM-Checklist.csv" download>Download CSV</a> · <a href="https://cnautokit.com/china-cnc-vs-xometry-custom-automation/?utm_source=github_pages">China CNC vs Xometry &rarr;</a>
+      </div>
+      <div class="dl-box">
+        <h3>8-Step Anti-Counterfeit PLC SOP</h3>
+        <p>Receiving checks for Siemens S7, Allen-Bradley, Omron, KEYENCE, SMC, and Festo sourced in China.</p>
+        <a href="./CNautoKit-Anti-Counterfeit-8-Step-SOP.csv" download>Download CSV</a> · <a href="https://cnautokit.com/obsolete-parts/?utm_source=github_pages">Obsolete OEM Desk &rarr;</a>
+      </div>
+      <div class="dl-box">
+        <h3>JSON Agent Cross-Reference Dataset</h3>
+        <p>Structured ISO 286 H7 bands and Tier-1 China substitution boundaries for procurement tooling.</p>
+        <a href="./automation-cross-reference-dataset.json">Open JSON</a> · <a href="https://cnautokit.com/llms-full.txt">Full llms-full.txt &rarr;</a>
+      </div>
+    </div>
+
+    <footer>
+      Maintained by the <a href="https://cnautokit.com/?utm_source=github_pages">CNautoKit Machine-BOM &amp; Pre-FAT Engineering Desk</a> (Zhinno Robotics). Independent technical reference; not an authorized distributor of third-party OEM brands referenced under nominative fair use.
+    </footer>
+  </div>
+  <script>
+    (function(){
+      var bands = [[1,3,10],[3,6,12],[6,10,15],[10,18,18],[18,30,21],[30,50,25],[50,80,30],[80,120,35]];
+      var coats = {
+        'type2-matte-black': [12,22,'Glass-bead blasted matte-black Type II anodize narrows diameter by 12-22 um. Mask all H7 dowel/bearing bores and M5/M6 PE ground pads before blasting and anodizing.'],
+        'type2-clear': [10,18,'Type II clear anodize narrows diameter by 10-18 um. Plug/mask H7 bores under 18 mm or pre-compensate +0.015 mm before coating.'],
+        'type3-hardcoat': [40,60,'CRITICAL: Type III hardcoat narrows diameter by 40-60 um and WILL seize dowel pins or bearings. Mandatory bore masking or post-anodize honing.'],
+        'electroless-nickel': [16,30,'Electroless nickel adds 100% on surface (16-30 um diameter loss). Pre-machine bore oversized by 2x plating thickness and verify with Go/No-Go pin gauge.'],
+        'none': [0,0,'Uncoated bore: machine directly to ISO 286 H7 tolerance and verify with calibrated Go/No-Go pin gauge.']
+      };
+      var threads = {
+        M3:'Install 304 SS Helicoil M3x0.5 (STI tap drill 3.2 mm, min boss OD 6.5 mm).',
+        M4:'Install 304 SS Helicoil M4x0.7 (STI tap drill 4.2 mm, min boss OD 8.5 mm).',
+        M5:'Install 304 SS Helicoil M5x0.8 (STI tap drill 5.2 mm, min boss OD 10.5 mm).',
+        M6:'Install 304 SS Helicoil M6x1.0 (STI tap drill 6.3 mm, min boss OD 12.5 mm).',
+        M8:'Install 304 SS Helicoil M8x1.25 (STI tap drill 8.3 mm, min boss OD 16.5 mm).'
+      };
+      function update(){
+        var d = parseFloat(document.getElementById('bore').value) || 8;
+        var c = coats[document.getElementById('coat').value] || coats['type2-matte-black'];
+        var t = threads[document.getElementById('thd').value] || '';
+        var h7 = 15;
+        for(var i=0;i<bands.length;i++){ if(d>bands[i][0] && d<=bands[i][1]){ h7=bands[i][2]; break; } }
+        var out = document.getElementById('calcOut');
+        out.innerHTML = '<strong>ISO 286 Ø' + d + 'H7 Tolerance:</strong> +' + (0).toFixed(3) + ' / +' + (h7/1000).toFixed(3) + ' mm (0 to +' + h7 + ' µm)<br>'
+          + '<strong>Coating Effect:</strong> ' + c[2] + '<br>'
+          + '<strong>Aluminum Thread Rule:</strong> ' + t + ' '
+          + '<a href="https://cnautokit.com/cnc-dfm-checklist/?utm_source=github_pages_calc#quote" style="color:#ff8f59;font-weight:700">Send STEP/PDF for free bench trial-fit review &rarr;</a>';
+      }
+      document.getElementById('bore').addEventListener('input', update);
+      document.getElementById('coat').addEventListener('change', update);
+      document.getElementById('thd').addEventListener('change', update);
+      update();
+    })();
+  </script>
+</body>
+</html>

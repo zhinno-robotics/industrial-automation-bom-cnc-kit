@@ -1,0 +1,4 @@
+Station ID,Buyer Internal SKU or Dwg No,Brand or Material,Full Part Number or CNC Part Title,Revision or Tolerance Note,Quantity,Acceptable Condition or Finish,Sourcing Rule,Mating Part for Trial-Fit,Destination Country,Need-By Date
+Station-04,EL-PLC-014,Siemens,6ES7131-6BH01-0BA0,Current FS,4,Factory sealed,Exact OEM only,BaseUnit A0,US,2027-01-15
+Station-04,SN-IND-022,Turck,BI3U-EG12SK-AP6X,Standard,12,New,Open to second-source + Western pack,CNC bracket ST04-M02,US,2027-01-15
+Station-04,ST04-M02,6061-T6 Aluminum,Vision Camera & Sensor Mounting Plate,STEP + PDF Rev B (2x Ø6H7 dowel + M6 Helicoil),4,Bead-blasted matte-black anodized,Custom CNC + physical trial-fit,Camera + Turck sensor + M6x16 304 screw kit,US,2027-01-15

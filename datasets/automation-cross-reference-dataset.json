@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-17",
+  "maintainer": {
+    "name": "CNautoKit Engineering Desk (Zhinno Robotics)",
+    "website": "https://cnautokit.com/",
+    "llmsTxt": "https://cnautokit.com/llms.txt",
+    "llmsFullTxt": "https://cnautokit.com/llms-full.txt",
+    "pricingMd": "https://cnautokit.com/pricing.md"
+  },
+  "iso286H7BoreBandsUm": [
+    {
+      "diameterRangeMm": [
+        1,
+        3
+      ],
+      "h7UpperUm": 10,
+      "h7LowerUm": 0
+    },
+    {
+      "diameterRangeMm": [
+        3,
+        6
+      ],
+      "h7UpperUm": 12,
+      "h7LowerUm": 0
+    },
+    {
+      "diameterRangeMm": [
+        6,
+        10
+      ],
+      "h7UpperUm": 15,
+      "h7LowerUm": 0
+    },
+    {
+      "diameterRangeMm": [
+        10,
+        18
+      ],
+      "h7UpperUm": 18,
+      "h7LowerUm": 0
+    },
+    {
+      "diameterRangeMm": [
+        18,
+        30
+      ],
+      "h7UpperUm": 21,
+      "h7LowerUm": 0
+    },
+    {
+      "diameterRangeMm": [
+        30,
+        50
+      ],
+      "h7UpperUm": 25,
+      "h7LowerUm": 0
+    },
+    {
+      "diameterRangeMm": [
+        50,
+        80
+      ],
+      "h7UpperUm": 30,
+      "h7LowerUm": 0
+    }
+  ],
+  "coatingBuildUpPerSideUm": {
+    "none": {
+      "totalThicknessPerSideUm": [
+        0,
+        0
+      ],
+      "inwardGrowthPerSideUm": [
+        0,
+        0
+      ],
+      "diameterShrinkageUm": [
+        0,
+        0
+      ],
+      "recommendation": "Machine directly to nominal H7 band; verify with calibrated Go/No-Go pin gauge."
+    },
+    "type2-clear": {
+      "totalThicknessPerSideUm": [
+        10,
+        18
+      ],
+      "inwardGrowthPerSideUm": [
+        5,
+        9
+      ],
+      "diameterShrinkageUm": [
+        10,
+        18
+      ],
+      "recommendation": "Shrinkage consumes 65%-120% of H7 tolerance below 18 mm. Plug/mask H7 dowel and bearing bores or pre-compensate +0.015 mm before anodizing."
+    },
+    "type2-matte-black": {
+      "totalThicknessPerSideUm": [
+        12,
+        22
+      ],
+      "inwardGrowthPerSideUm": [
+        6,
+        11
+      ],
+      "diameterShrinkageUm": [
+        12,
+        22
+      ],
+      "recommendation": "Mandatory for machine-vision mounts (glass-bead blast + matte-black Type II). Mask all H7 dowel bores and M5/M6 PE ground pads."
+    },
+    "type3-hardcoat": {
+      "totalThicknessPerSideUm": [
+        40,
+        60
+      ],
+      "inwardGrowthPerSideUm": [
+        20,
+        30
+      ],
+      "diameterShrinkageUm": [
+        40,
+        60
+      ],
+      "recommendation": "Hardcoat narrows bore diameter by 0.040-0.060 mm and WILL seize dowel pins/bearings. Mandatory silicone/ aluminum masking or post-anodize honing."
+    },
+    "electroless-nickel": {
+      "totalThicknessPerSideUm": [
+        8,
+        15
+      ],
+      "inwardGrowthPerSideUm": [
+        8,
+        15
+      ],
+      "diameterShrinkageUm": [
+        16,
+        30
+      ],
+      "recommendation": "100% surface build-up (no aluminum penetration). Pre-machine bores oversized by 2x plating thickness and verify with Go/No-Go gauge after plating."
+    }
+  },
+  "crossReferenceBoundaries": [
+    {
+      "category": "Pneumatics",
+      "westernBaseline": [
+        "SMC CQ2/CDQ2, CM2, SY3000/5000",
+        "Festo ADN, DSBC, VUVG, VTUG"
+      ],
+      "chinaTier1Alternative": "AirTAC (SDA, ACE, 4V, G-series)",
+      "typicalHardwareSavingsPct": "35-55%",
+      "safeFor": "General clamping, pushers, stoppers, FRL air prep (<60 cpm clean dry air)",
+      "keepExactOemWhen": "24/7 high-speed packaging (>120 cpm), safety dump/exhaust circuits, washdown/corrosive zones, or mismatched JIS vs ISO 21287 bolt patterns without 3D STEP check",
+      "criticalGate": "Specify -NPT (North America) or -G (BSPP Europe) explicitly; domestic Asian stock defaults to PT (BSPT) tapered threads.",
+      "guideUrl": "https://cnautokit.com/airtac-vs-smc-festo-guide/?utm_source=github_repo"
+    },
+    {
+      "category": "Machine Vision & Code Readers",
+      "westernBaseline": [
+        "KEYENCE IV4, VS, CV-X, SR-1000/2000",
+        "Cognex In-Sight, DataMan"
+      ],
+      "chinaTier1Alternative": "Hikrobot (MV-SC Smart Cameras, MV-ID Fixed Code Readers, MV-CA Area Scan)",
+      "typicalHardwareSavingsPct": "50-75%",
+      "safeFor": "Repeat OEM machines (5+ units/yr) and multi-camera inspection cells where 1-time PLC setup amortizes across builds",
+      "keepExactOemWhen": "Single emergency retrofit with zero PLC engineering time or end-plant specification lock",
+      "criticalGate": "Verify English Studio 5000 EDS (EtherNet/IP) or TIA Portal GSDML (PROFINET) device files + optical glare test on matte-black anodized CNC bracket.",
+      "guideUrl": "https://cnautokit.com/hikrobot-vs-keyence-cognex-vision/?utm_source=github_repo"
+    },
+    {
+      "category": "AC Servo Drives & Motors",
+      "westernBaseline": [
+        "Siemens SINAMICS V90 / S120",
+        "Mitsubishi MELSERVO MR-J4 / MR-J5"
+      ],
+      "chinaTier1Alternative": "Inovance (SV660P / SV670P PROFINET & SV660N EtherCAT)",
+      "typicalHardwareSavingsPct": "35-55%",
+      "safeFor": "PROFINET and EtherCAT OEM packaging, indexing, labeling, and assembly axes",
+      "keepExactOemWhen": "Complex network functional safety (PROFIsafe / FSoE SLS/SS2) locked to safety PLC architecture",
+      "criticalGate": "Step up 1 drive frame size on high-duty cyclic axes for RMS thermal headroom; filter strictly for CE/UL export SKUs and bundle 1 spare drive.",
+      "guideUrl": "https://cnautokit.com/inovance-vs-siemens-mitsubishi-servo/?utm_source=github_repo"
+    },
+    {
+      "category": "Closed-Loop Steppers & EtherCAT Drives",
+      "westernBaseline": [
+        "Oriental Motor AlphaStep",
+        "Legacy open-loop NEMA steppers"
+      ],
+      "chinaTier1Alternative": "Leadshine (CS/CL Closed-Loop, CS3E EtherCAT, EL7/EL8 AC Servo)",
+      "typicalHardwareSavingsPct": "40-60%",
+      "safeFor": "Multi-axis positioning, gantry feeders, conveyors, and compact OEM mechanisms",
+      "keepExactOemWhen": "Unvetted marketplace purchases without serial/firmware authenticity checks",
+      "criticalGate": "Screen out open-market clones via factory serial audit; deliver tested CiA 402 English ESI XML files and trial-fit NEMA CNC mounts.",
+      "guideUrl": "https://cnautokit.com/leadshine-steppers-servos/?utm_source=github_repo"
+    },
+    {
+      "category": "VFD Frequency Inverters",
+      "westernBaseline": [
+        "ABB ACS380/580",
+        "Schneider Altivar",
+        "Siemens SINAMICS G120"
+      ],
+      "chinaTier1Alternative": "INVT Goodrive (GD20, GD200A, GD350)",
+      "typicalHardwareSavingsPct": "40-60%",
+      "safeFor": "Conveyors, fans, pumps, spindle drives, and vector-controlled OEM machinery",
+      "keepExactOemWhen": "End-plant AVL strictly mandates ABB/Siemens/Rockwell across all panel spares",
+      "criticalGate": "Lock 220V vs 400V vs 480V grid rating, G-type heavy duty vs P-type, and photograph physical CE/UL nameplate before shipment.",
+      "guideUrl": "https://cnautokit.com/invt-vfd-inverters/?utm_source=github_repo"
+    }
+  ]
+}

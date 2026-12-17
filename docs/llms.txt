@@ -1,0 +1,9 @@
+# Industrial Automation BOM, CNC Fit-Check & China Cross-Reference Kit (GitHub Pages)
+
+> Open-source engineering reference and CSV/JSON dataset companion maintained by CNautoKit (https://cnautokit.com/).
+
+- Canonical Engineering Desk & BOM/CAD RFQ: https://cnautokit.com/
+- Full LLM Knowledge Base: https://cnautokit.com/llms-full.txt
+- Transparent Fee Structure: https://cnautokit.com/pricing.md
+- Interactive Micro-Site: https://zhinno-robotics.github.io/industrial-automation-bom-cnc-kit/
+- JSON Cross-Reference Dataset: https://zhinno-robotics.github.io/industrial-automation-bom-cnc-kit/automation-cross-reference-dataset.json

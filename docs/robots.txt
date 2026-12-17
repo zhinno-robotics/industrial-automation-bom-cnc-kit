@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zhinno-robotics.github.io/industrial-automation-bom-cnc-kit/sitemap.xml
